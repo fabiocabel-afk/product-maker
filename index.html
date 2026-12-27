@@ -32,8 +32,10 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 #bar button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);padding:6px 0 5px;border-radius:12px;min-height:54px}#bar svg{color:var(--r)}#bar [aria-pressed=true]{background:var(--rl);color:var(--r2)}
 #dbar{position:fixed;inset:auto 0 0;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--sf);border-top:1px solid var(--ln);padding:5px 4px calc(5px + var(--sb));z-index:5;gap:2px}#dbar button{flex:1 0 68px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);padding:6px 0 5px;border-radius:12px;min-height:54px}#dbar svg{color:var(--r)}#dbar [aria-pressed=true]{background:var(--r);color:#fff}#dbar [aria-pressed=true] svg{color:#fff}
 #dmed{position:fixed;inset:auto 0 calc(65px + var(--sb));background:var(--sf);border-top:1px solid var(--ln);padding:8px 12px;z-index:4;display:flex;gap:10px;align-items:flex-end;overflow-x:auto;scrollbar-width:none}#dmed label{flex:1 0 96px;font-size:14px;font-weight:600}#dmed .inp{margin-top:3px}#dmed>button{flex:none;min-height:44px;padding:0 14px;border-radius:11px;background:var(--rl);color:var(--r2);font-weight:600}#dmed .dg{background:#fde8f0;color:var(--er)}
+@media(max-width:899px){#dmed{flex-wrap:wrap}#dmed>button{order:-1;flex:1 0 40%}}
 #dtip{position:fixed;left:0;top:0;pointer-events:none;background:#231a2c;color:#fff;border-radius:9px;padding:4px 10px;font-size:15px;font-weight:600;z-index:6;white-space:nowrap}
 body.drawing #toast{top:calc(136px + var(--st))}
+body.drawing #bs{display:none}.dgi{color:var(--er)}.dgc .ci,.dgc b{color:var(--er)}
 body.drawing #bar,body.drawing #ver,body.drawing #be{display:none}
 #sheet{position:fixed;inset:auto 0 calc(65px + var(--sb));background:var(--sf);border-radius:20px 20px 0 0;height:min(47dvh,460px);display:flex;flex-direction:column;box-shadow:0 -3px 18px #2b173d24;z-index:4}#sheet.small{height:auto}#sheet.small #sbody,#sheet.small .tabs{display:none}
 .tt{display:flex;align-items:center;padding:6px 6px 2px 12px}.tt .ib{height:44px;width:42px}.tt [data-back]{margin-left:-8px}.ti{color:var(--r);margin-right:10px}.tt h2{font-size:19px;font-weight:700;margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -66,7 +68,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px
 <main id="stage"><canvas id="cv" tabindex="0" aria-label="Área 3D: toque numa peça para ajustar"></canvas></main>
 <div id="top"><button id="bp" aria-label="Projetos" data-i="pasta"><span><span id="pn">ProductMaker</span><small id="st">Salvo</small></span></button>
 <div class="grp"><button class="ib" id="bu" aria-label="Desfazer" data-i="undo"></button><button class="ib" id="br" aria-label="Refazer" data-i="redo"></button><button class="ib" id="be" aria-label="Exportar" data-i="sair"></button></div></div>
-<div id="side"><button class="ib" id="bv" aria-label="Vista e fundo" data-i="olho"></button><button class="ib" id="bf" aria-label="Enquadrar tudo" data-i="enq"></button></div>
+<div id="side"><button class="ib" id="bs" aria-label="Selecionar várias peças" data-i="varias"></button><button class="ib" id="bv" aria-label="Vista e fundo" data-i="olho"></button><button class="ib" id="bf" aria-label="Enquadrar tudo" data-i="enq"></button></div>
 <div id="ban" role="status" hidden><span></span><button>Cancelar</button></div>
 <section id="sheet" aria-label="Painel" hidden><div id="shead"></div><div id="sbody"></div></section>
 <div id="dmed" hidden></div><nav id="dbar" aria-label="Ferramentas de desenho" hidden></nav><div id="dtip" hidden></div>
