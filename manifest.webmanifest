@@ -1,0 +1,30 @@
+{
+ "id": "./",
+ "name": "Molda 3D",
+ "short_name": "Molda 3D",
+ "description": "Desenhe peças e produtos em 3D com medidas exatas.",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#642a90",
+ "theme_color": "#642a90",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
