@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>Molda 3D</title>
+<title>ProductMaker</title>
 <meta name="description" content="Desenhe peças e produtos em 3D com medidas exatas: parafusos, roscas, furos, fotos como referência e materiais realistas.">
 <meta name="theme-color" content="#642a90">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Molda 3D">
-<meta property="og:title" content="Molda 3D"><meta property="og:description" content="Desenhe peças e produtos em 3D com medidas exatas, direto no navegador.">
-<meta property="og:url" content="https://fabiocabel-afk.github.io/molda-3d/"><meta property="og:image" content="https://fabiocabel-afk.github.io/molda-3d/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peças criadas no Molda 3D: base com furos, parafuso, porca e jarra de vidro">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Molda 3D"><meta name="twitter:description" content="Desenhe peças e produtos em 3D com medidas exatas, direto no navegador."><meta name="twitter:image" content="https://fabiocabel-afk.github.io/molda-3d/og.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="ProductMaker">
+<meta property="og:title" content="ProductMaker"><meta property="og:description" content="Desenhe peças e produtos em 3D com medidas exatas, direto no navegador.">
+<meta property="og:url" content="https://fabiocabel-afk.github.io/product-maker/"><meta property="og:image" content="https://fabiocabel-afk.github.io/product-maker/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peças criadas no ProductMaker: base com furos, parafuso, porca e jarra de vidro">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ProductMaker"><meta name="twitter:description" content="Desenhe peças e produtos em 3D com medidas exatas, direto no navegador."><meta name="twitter:image" content="https://fabiocabel-afk.github.io/product-maker/og.png">
 <style>
 @font-face{font-family:Barlow;font-weight:500;src:url(barlow-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Barlow;font-weight:600;src:url(barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
@@ -45,27 +45,29 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px
 .cores{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-top:6px}.cores button{height:42px;border-radius:12px;background:var(--c);box-shadow:inset 0 0 0 1.500px #0000002b}.cores [aria-pressed=true]{outline:3px solid var(--r);outline-offset:2px}.cl{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;height:44px;border-radius:12px;background:#f0ecf4;font-weight:600;position:relative;cursor:pointer}.cl::before{content:"";width:24px;height:24px;border-radius:7px;background:var(--c);box-shadow:inset 0 0 0 1.500px #0000002b}.cl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .acts{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.acts button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 10px;border-radius:12px;background:var(--rl);color:var(--r2);font-weight:600;font-size:15px}.acts svg{width:19px;height:19px}.acts .dg{background:#fde8f0;color:var(--er)}
 #ban{position:fixed;top:calc(66px + var(--st));left:10px;right:66px;background:var(--r2);color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-weight:600;z-index:4}#ban span{flex:1}#ban button{background:#ffffff29;border-radius:10px;padding:0 14px;min-height:42px;font-weight:600}
+#ver{position:fixed;left:6px;bottom:calc(68px + var(--sb));font-size:14px;font-weight:600;color:#5b5166;background:#fffc;border-radius:9px;padding:0 9px;min-height:34px;z-index:2}#ver:empty{display:none}
 #toast{position:fixed;left:50%;translate:-50% 0;top:calc(68px + var(--st));background:#231a2c;color:#fff;border-radius:13px;padding:11px 16px;font-weight:600;max-width:min(92vw,460px);width:max-content;z-index:30;font-size:15px}#toast button{margin-left:12px;color:#d3f07f;font-weight:700;text-decoration:underline;padding:6px 2px}
 .dlg{position:fixed;inset:0;background:#1a0f24a6;display:grid;place-items:center;padding:20px;z-index:40}.dlg form{background:#fff;border-radius:20px;padding:20px;width:min(100%,370px)}.dlg h2{margin:0 0 8px;font-size:21px;line-height:1.2;overflow-wrap:anywhere}.dlg p{margin:0 0 14px;color:var(--mut)}.dlg .inp{height:52px;margin:10px 0 16px}.dlg .inp input{text-align:left;padding-left:14px}.row2{display:flex;gap:10px;margin-top:14px}.row2 button{flex:1;min-height:48px;border-radius:13px;font-weight:700}.pri{background:var(--r);color:#fff}.sec{background:#f0ecf4}.dan{background:var(--er);color:#fff}
 .trace{position:fixed;inset:0;background:var(--sf);display:flex;flex-direction:column;z-index:20}.trace header{display:flex;align-items:center;padding:calc(6px + var(--st)) 12px 6px 4px;gap:4px}.trace header b{flex:1;font-size:19px}.trace .pri{min-height:42px;padding:0 17px;border-radius:12px;font-weight:700;margin-left:6px}.tcv{flex:1;position:relative;overflow:hidden}.tcv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.tip{position:absolute;left:10px;right:10px;top:8px;margin:0 auto;width:fit-content;max-width:520px;background:#231a2ce0;color:#fff;border-radius:11px;padding:8px 13px;font-size:15px;pointer-events:none}
 .trace footer{padding:8px 10px calc(10px + var(--sb));display:grid;gap:8px;max-width:640px;width:100%;margin:auto}.trace .seg{margin:0}.tools{display:flex;gap:4px}.tools button{flex:1;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mut);padding:7px 0;border-radius:12px}.tools svg{color:var(--r)}.tools [aria-pressed=true]{background:var(--rl);color:var(--r2)}.topt{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;min-height:44px}.chk{display:flex;align-items:center;gap:8px;white-space:nowrap}.chk input{width:22px;height:22px;accent-color:var(--r);margin:0}.opl{display:flex;align-items:center;gap:9px;flex:1}.opl input{accent-color:var(--r)}.lnk{margin-left:auto;color:var(--er);font-weight:700;padding:10px 4px}
 #load{position:fixed;inset:0;background:var(--r);color:#fff;display:grid;place-content:center;justify-items:center;gap:12px;z-index:50;text-align:center;padding:30px;font-size:18px}#load img{width:104px;height:104px;border-radius:26px}#load b{font-size:26px}#load p{margin:0;max-width:300px}
-@media(max-width:899px){body.sheeton #side{display:none}}
+@media(max-width:899px){body.sheeton #side,body.sheeton #ver{display:none}}
 @media(max-height:560px) and (max-width:899px){#sheet{height:56dvh}}
-@media(min-width:900px){#bar{inset:calc(66px + var(--st)) auto auto 10px;width:74px;grid-template-columns:1fr;border:0;border-radius:16px;padding:5px;box-shadow:0 1px 5px #2b173d26}#sheet,#sheet.small{inset:10px 10px auto auto;width:352px;border-radius:18px;height:auto;max-height:calc(100dvh - 20px)}[data-min]{display:none}#sheet #sbody{padding-bottom:16px}#top{right:0}body.sheeton #top{right:362px}#side{right:10px}body.sheeton #side{right:372px}#ban{left:94px;right:auto;max-width:520px}#bp{max-width:300px}.card:hover{background:var(--rl)}}
+@media(min-width:900px){#ver{bottom:10px;left:10px}#bar{inset:calc(66px + var(--st)) auto auto 10px;width:74px;grid-template-columns:1fr;border:0;border-radius:16px;padding:5px;box-shadow:0 1px 5px #2b173d26}#sheet,#sheet.small{inset:10px 10px auto auto;width:352px;border-radius:18px;height:auto;max-height:calc(100dvh - 20px)}[data-min]{display:none}#sheet #sbody{padding-bottom:16px}#top{right:0}body.sheeton #top{right:362px}#side{right:10px}body.sheeton #side{right:372px}#ban{left:94px;right:auto;max-width:520px}#bp{max-width:300px}.card:hover{background:var(--rl)}}
 @media(prefers-reduced-motion:no-preference){.card,.seg button,.chips button{transition:background .12s}}
 </style>
 </head>
 <body>
 <main id="stage"><canvas id="cv" tabindex="0" aria-label="Área 3D: toque numa peça para ajustar"></canvas></main>
-<div id="top"><button id="bp" aria-label="Projetos" data-i="pasta"><span><span id="pn">Molda 3D</span><small id="st">Salvo</small></span></button>
+<div id="top"><button id="bp" aria-label="Projetos" data-i="pasta"><span><span id="pn">ProductMaker</span><small id="st">Salvo</small></span></button>
 <div class="grp"><button class="ib" id="bu" aria-label="Desfazer" data-i="undo"></button><button class="ib" id="br" aria-label="Refazer" data-i="redo"></button><button class="ib" id="be" aria-label="Exportar" data-i="sair"></button></div></div>
 <div id="side"><button class="ib" id="bv" aria-label="Vista e fundo" data-i="olho"></button><button class="ib" id="bf" aria-label="Enquadrar tudo" data-i="enq"></button></div>
 <div id="ban" role="status" hidden><span></span><button>Cancelar</button></div>
 <section id="sheet" aria-label="Painel" hidden><div id="shead"></div><div id="sbody"></div></section>
 <nav id="bar" aria-label="Ferramentas"><button data-o="add" data-i="mais">Adicionar</button><button data-o="furo" data-i="furo">Furar</button><button data-o="juntar" data-i="juntar">Juntar</button><button data-o="risco" data-i="risco">Riscar</button><button data-o="pecas" data-i="pecas">Peças</button></nav>
+<button id="ver" aria-label="Versão do app, toque para procurar atualização"></button>
 <div id="toast" role="status" hidden></div><input type="file" id="file" hidden>
-<div id="load"><img src="icon-192.png" alt=""><b>Molda 3D</b><p>Preparando a mesa de trabalho</p></div>
+<div id="load"><img src="icon-192.png" alt=""><b>ProductMaker</b><p>Preparando a mesa de trabalho</p></div>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
  "id": "./",
- "name": "Molda 3D",
- "short_name": "Molda 3D",
+ "name": "ProductMaker",
+ "short_name": "ProductMaker",
  "description": "Desenhe peças e produtos em 3D com medidas exatas.",
  "lang": "pt-BR",
  "start_url": "./",
